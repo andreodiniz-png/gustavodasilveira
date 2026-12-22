@@ -6,13 +6,15 @@
   if (!dialog || !full || !caption) return;
   let opener = null;
   document.addEventListener("click", e => {
-    const button = e.target.closest("button[data-enlarge]");
+    const directLink = e.target.closest("a[data-enlarge-target]");
+    const button = directLink ? document.getElementById(directLink.dataset.enlargeTarget) : e.target.closest("button[data-enlarge]");
     if (!button) return;
     const image = button.querySelector("img");
     if (!image) return;
     const source = image.currentSrc || image.src;
     if (!source) return;
-    opener = button;
+    if (directLink) e.preventDefault();
+    opener = directLink || button;
     full.src = source;
     full.alt = image.alt || "Fotografia ampliada";
     caption.textContent = button.closest("figure")?.querySelector("figcaption")?.textContent.trim() || full.alt;
