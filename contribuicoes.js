@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const BASE = "https://jsyspkzgkctpnucncjci.supabase.co";
-  const PUBLIC_KEY = ""; // Apenas sb_publishable_ ou JWT legado com role anon.
+  const PUBLIC_KEY = "sb_publishable_eqzNhS-YRdv9VVJREIfcvg_XNxN4Ilf"; // Apenas sb_publishable_ ou JWT legado com role anon.
   const SITE_KEY = "0x4AAAAAAG85dI-3oCnXGCHf"; // Chave pública Turnstile.
   const form = document.getElementById("memorial-contribution");
   const fields = document.getElementById("contribution-fields");
