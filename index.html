@@ -109,6 +109,15 @@ header nav a[href="#festa"]{color:#f4d69a}
 @media(max-width:700px){.festival-layout,.festival-days{grid-template-columns:1fr}.festival-poster{max-width:500px;margin:auto}.hero .cover-festival-link{font-size:13px}}
 .festival-copy h4{color:#173452;font-size:20px;margin:22px 0 8px}.festival-sources{margin-top:22px;padding:14px 17px;border-left:3px solid #c6a66c;background:#f7f4ed;font:14px/1.6 Arial,sans-serif;overflow-wrap:anywhere;color:#53677b}.festival-sources ul{margin:8px 0 0;padding-left:20px}.festival-sources li{margin:6px 0}
 .hero .cover-navigation .station-photo-link small{display:block;color:#f2d599}.hero .cover-navigation .station-photo-link:hover small,.hero .cover-navigation .station-photo-link:focus-visible small{color:#173452}#foto-estacao{scroll-margin-top:20px}
+
+/* Menu principal compacto para manter o botão de contribuição visível. */
+header{padding:10px clamp(8px,1.35vw,24px)}
+header nav{gap:clamp(4px,.62vw,10px);padding:2px 0;justify-content:safe center}
+header nav a{font-size:clamp(11px,1.18vw,16px);padding:8px 3px;line-height:1.25}
+header nav a:first-child,header nav a[href="#missas"],header nav .nav-contribute{padding:9px clamp(7px,.75vw,11px)}
+header nav .nav-contribute{white-space:nowrap;flex-shrink:0}
+@media(min-width:901px) and (max-width:1250px){header nav{gap:clamp(3px,.48vw,6px)}header nav a{padding:8px 2px}header nav a:first-child,header nav a[href="#missas"],header nav .nav-contribute{padding:9px 8px}}
+@media(max-width:900px){header nav{justify-content:flex-start;gap:7px;overflow-x:auto;scrollbar-width:thin}header nav a{font-size:13px;flex-shrink:0}header nav .nav-contribute{padding:9px 10px}}
 </style>
 </head>
 <body id="inicio">
