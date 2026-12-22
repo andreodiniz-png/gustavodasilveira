@@ -59,7 +59,10 @@
       image.referrerPolicy = "no-referrer";
       const caption = document.createElement("figcaption");
       caption.textContent = String(row.descricao || "").slice(0,1000) + "\nEnviada por: " + String(row.nome || "").slice(0,120);
-      figure.append(image, caption);
+      const enlarge = document.createElement("button");
+      enlarge.type = "button"; enlarge.className = "photo-enlarge"; enlarge.setAttribute("data-enlarge", ""); enlarge.setAttribute("aria-label", "Ampliar fotografia da comunidade");
+      enlarge.append(image);
+      figure.append(enlarge, caption);
       fragment.append(figure);
       count++;
     }
