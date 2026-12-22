@@ -10,7 +10,7 @@
   const gallery = document.getElementById("contribution-gallery");
   const galleryStatus = document.getElementById("contribution-gallery-status");
   if (!form || !fields || !button || !status || !gallery || !galleryStatus) return;
-  let token = "", widget = null, busy = false, privacyVerified = false;
+  let token = "", widget = null, busy = false, privacyVerified = false, submissionStatus = false, galleryRows = [];
   const setStatus = value => { status.textContent = value; };
   const setButton = () => { button.disabled = !privacyVerified || !token || busy; };
   const reject = message => { throw new Error(message); };
@@ -45,6 +45,7 @@
     if (!r.ok) reject("A galeria não pôde ser carregada.");
     const rows = await r.json();
     if (!Array.isArray(rows)) reject("A galeria não pôde ser carregada.");
+    galleryRows = rows;
     const fragment = document.createDocumentFragment();
     let count = 0;
     for (const row of rows) {
@@ -64,6 +65,7 @@
     }
     gallery.replaceChildren(fragment);
     galleryStatus.textContent = count ? "Fotografias mais recentes da comunidade." : "Ainda não há fotografias publicadas.";
+    return rows;
   }
   function resetCaptcha() {
     token = ""; setButton();
@@ -91,7 +93,8 @@
     if (digits.length < 10 || digits.length > 13) { setStatus("Informe um WhatsApp válido, com DDD."); return; }
     if (String(data.get("nome") || "").trim().length < 2 || !String(data.get("descricao") || "").trim()) { setStatus("Preencha seu nome e a descrição."); return; }
     if (data.get("consentimento") !== "sim") return;
-    busy = true; setButton(); setStatus("Preparando e enviando sua fotografia…");
+    busy = true; submissionStatus = true; setButton(); setStatus("Preparando e enviando sua fotografia…");
+    const before = new Set(galleryRows.map(row => String(row.id)));
     try {
       data.set("whatsapp", digits);
       data.set("foto", await cleanPhoto(data.get("foto")));
@@ -100,12 +103,30 @@
       if (!token) reject("A verificação expirou. Conclua-a novamente.");
       const r = await request("/functions/v1/enviar-contribuicao", {method:"POST", body:data});
       const result = await r.json().catch(() => null);
-      if (!r.ok || !result || result.erro) reject("Não foi possível confirmar o envio. Verifique a galeria antes de tentar novamente.");
-      form.reset();
-      setStatus("Fotografia recebida. Obrigado por contribuir com a memória da comunidade!");
-      try { await loadGallery(); } catch { galleryStatus.textContent = "Não foi possível atualizar a galeria neste momento."; }
+      if (r.status === 403) reject("Verificação de segurança recusada. Confirme o CAPTCHA novamente.");
+      if (r.status === 400) reject("O servidor recusou os dados ou o arquivo. Confira os campos e tente novamente.");
+      if (r.status === 503) reject("O serviço de envio está temporariamente indisponível.");
+      if (!r.ok || !result || result.erro || result.success === false || result.sucesso === false) reject("Não foi possível confirmar o envio. Verifique a galeria antes de tentar novamente.");
+      setStatus("O servidor respondeu. Conferindo a publicação na galeria…");
+      let published = false;
+      const nome = String(data.get("nome") || "").trim();
+      const descricao = String(data.get("descricao") || "").trim();
+      for (let i=0; i<3; i++) {
+        if (i) await new Promise(resolve => setTimeout(resolve, 1500));
+        try {
+          const rows = await loadGallery();
+          published = rows.some(row => !before.has(String(row.id)) && String(row.nome || "").trim() === nome && String(row.descricao || "").trim() === descricao && photoURL(row.foto_url));
+          if (published) break;
+        } catch { galleryStatus.textContent = "Não foi possível atualizar a galeria neste momento."; }
+      }
+      if (published) {
+        form.reset();
+        setStatus("Fotografia publicada na galeria. Obrigado por contribuir com a memória da comunidade!");
+      } else {
+        setStatus("O servidor respondeu, mas a fotografia ainda não apareceu na galeria. Não envie novamente até conferir a publicação.");
+      }
     } catch (error) {
-      setStatus(error instanceof Error && ["Escolha uma foto JPG, PNG ou WEBP de até 5 MB.","Não foi possível preparar a fotografia.","A verificação expirou. Conclua-a novamente.","Não foi possível confirmar o envio. Verifique a galeria antes de tentar novamente."].includes(error.message) ? error.message : "Não foi possível confirmar o envio. Verifique a galeria antes de tentar novamente.");
+      setStatus(error instanceof Error && ["Escolha uma foto JPG, PNG ou WEBP de até 5 MB.","Não foi possível preparar a fotografia.","A verificação expirou. Conclua-a novamente.","Não foi possível confirmar o envio. Verifique a galeria antes de tentar novamente.","Verificação de segurança recusada. Confirme o CAPTCHA novamente.","O servidor recusou os dados ou o arquivo. Confira os campos e tente novamente.","O serviço de envio está temporariamente indisponível."].includes(error.message) ? error.message : "Não foi possível confirmar o envio. Verifique a galeria antes de tentar novamente.");
     } finally { busy = false; resetCaptcha(); }
   });
   function startCaptcha() {
@@ -116,9 +137,9 @@
       try {
         widget = window.turnstile.render("#contribution-captcha", {
           sitekey:SITE_KEY, language:"pt-br", "response-field":false, size:"flexible",
-          callback:value => { token = value; setButton(); setStatus("Verificação concluída. Você pode enviar sua foto."); },
-          "expired-callback":() => { token = ""; setButton(); setStatus("Verificação expirada. Aguarde uma nova verificação."); },
-          "error-callback":() => { token = ""; setButton(); setStatus("Verificação indisponível. Recarregue a página para tentar novamente."); }
+          callback:value => { token = value; setButton(); if (!submissionStatus) setStatus("Verificação concluída. Você pode enviar sua foto."); },
+          "expired-callback":() => { token = ""; setButton(); if (!submissionStatus) setStatus("Verificação expirada. Aguarde uma nova verificação."); },
+          "error-callback":() => { token = ""; setButton(); if (!submissionStatus) setStatus("Verificação indisponível. Recarregue a página para tentar novamente."); }
         });
         fields.disabled = false;
       } catch { setStatus("Verificação indisponível. Tente novamente mais tarde."); }
