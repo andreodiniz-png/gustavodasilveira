@@ -588,22 +588,19 @@ header nav a.nav-book:hover,header nav a.nav-book:focus-visible{background:#fffd
     label.textContent = playing ? 'Parar som do trem' : 'Ouvir o apito do trem';
   };
   const stop = () => { audio.pause(); try { audio.currentTime = 0; } catch (_) {} setPlaying(false); };
-  const remember = () => { try { sessionStorage.setItem('memorial-train-intro-v2', '1'); } catch (_) {} };
-  audio.addEventListener('playing', () => { remember(); setPlaying(true); });
+  audio.addEventListener('playing', () => setPlaying(true));
   audio.addEventListener('pause', () => setPlaying(false));
   audio.addEventListener('ended', stop);
   audio.addEventListener('error', () => setPlaying(false));
   button.addEventListener('click', () => {
-    remember();
     if (!audio.paused) { stop(); return; }
     audio.currentTime = 0;
     audio.play().catch(() => setPlaying(false));
   });
   window.addEventListener('hashchange', () => { if (location.hash && location.hash !== '#inicio') stop(); });
   window.addEventListener('pagehide', stop);
-  let seen = false;
-  try { seen = sessionStorage.getItem('memorial-train-intro-v2') === '1'; } catch (_) {}
-  if (!seen && (!location.hash || location.hash === '#inicio')) {
+  // Tenta a reprodução uma vez por abertura real da página, não ao navegar nas seções.
+  if (!location.hash || location.hash === '#inicio') {
     audio.play().catch(() => setPlaying(false));
   }
 })();
