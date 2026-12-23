@@ -372,7 +372,7 @@ section.split>.section-back-top{margin:0}
 /* Slogan do memorial: azul mais intenso e destaque tipográfico. */
 .hero .hero-identity p:first-of-type{color:#092541;font-size:clamp(21px,1.85vw,27px);font-style:italic;line-height:1.28}
 @media(max-width:700px){.hero .hero-identity p:first-of-type{font-size:clamp(16px,4.5vw,21px);line-height:1.17;margin:0}}
-</style>
+#festa-programa,#festa-aviso{white-space:pre-wrap;overflow-wrap:anywhere}#festa-cartaz{width:100%;height:auto;max-height:700px;object-fit:contain;background:#fff;border:1px solid #d7c79f;border-radius:5px}#festa-cartaz-container h4{margin:12px 0 8px}.festa-cartaz-caption{font-size:13px;color:#53677b}#festa-cartaz-container[hidden],#festa-cartaz-pendente[hidden]{display:none!important}</style>
 </head>
 <body id="inicio">
 <header><nav class="desktop-nav" aria-label="Menu principal"><a href="#missas">Calendário de Missas</a><a href="#festa">Festa da Imaculada</a><a class="nav-book" href="#livro-raizes">Livro Raízes</a><a href="#historia">Nossa História</a><a href="#igreja">Igreja</a><a href="#ferrovia">Ferrovia</a><a class="nav-pontilhao" href="#pontilhao">Pontilhão</a><a href="#industria">Indústria</a><a href="#acervo">Acervo</a><a href="#localizacao">Localização</a><a class="nav-contribute" href="#contribuicoes">Envie sua foto antiga</a></nav><div class="mobile-memorial-nav"><details id="mobile-memorial-menu"><summary><span class="mobile-menu-icon" aria-hidden="true">☰</span> Menu</summary><nav class="mobile-menu-links" aria-label="Todas as seções"><a href="#missas">Calendário de Missas</a><a href="#festa">Festa da Imaculada</a><a class="nav-book" href="#livro-raizes">Livro Raízes</a><a href="#historia">Nossa História</a><a href="#igreja">Igreja</a><a href="#ferrovia">Ferrovia</a><a class="nav-pontilhao" href="#pontilhao">Pontilhão</a><a href="#industria">Indústria</a><a href="#acervo">Acervo</a><a href="#localizacao">Localização</a><a class="nav-contribute" href="#contribuicoes">Envie sua foto antiga</a></nav></details><a class="mobile-feature" href="#livro-raizes">Livro Raízes</a><a class="mobile-feature" href="#pontilhao">Pontilhão</a></div></header>
@@ -424,9 +424,11 @@ section.split>.section-back-top{margin:0}
 <h2 id="festa-titulo">Festa da Imaculada Conceição em Gustavo da Silveira</h2>
 <section class="festival-next" id="proxima-festa" aria-labelledby="proxima-festa-titulo">
 <h3 id="proxima-festa-titulo">Próxima edição · 2027</h3>
-<p>Tradicionalmente realizada no final de maio. A programação oficial ainda não foi divulgada.</p>
+<p id="festa-aviso">Tradicionalmente realizada no final de maio. A programação oficial ainda não foi divulgada.</p>
 <div class="festival-program" id="programacao-festa">
-<dl><dt>Data e horários</dt><dd>A confirmar pela organização.</dd><dt>Programação religiosa e social</dt><dd>Missas, procissão, cavalgada e demais atividades serão informadas após confirmação.</dd><dt>Cartaz oficial e avisos</dt><dd>Serão publicados neste espaço assim que disponibilizados.</dd></dl>
+<dl><dt>Data e horários</dt><dd id="festa-data">A confirmar pela organização.</dd><dt>Programação religiosa e social</dt><dd id="festa-programa">A programação religiosa e social será divulgada após confirmação.</dd></dl>
+<div id="festa-cartaz-container" hidden><h4>Cartaz oficial</h4><a id="festa-cartaz-link" target="_blank" rel="noopener noreferrer"><img id="festa-cartaz" alt="Cartaz oficial da próxima Festa da Imaculada Conceição" loading="lazy"></a><p class="festa-cartaz-caption">Clique na imagem para ampliar o cartaz.</p></div>
+<p id="festa-cartaz-pendente" class="festa-cartaz-caption">Cartaz oficial: será publicado neste espaço assim que disponibilizado.</p>
 </div>
 <div class="festival-contact"><a href="tel:+553837211162">Telefone da paróquia: (38) 3721-1162</a><a href="https://wa.me/5538997235087">WhatsApp da paróquia</a></div>
 </section>
@@ -778,5 +780,5 @@ section.split>.section-back-top{margin:0}
  dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
  dialog.addEventListener('close',()=>opener?.focus());
 })();
-</script></body>
+</script><script>(()=>{'use strict';const base="https://jsyspkzgkctpnucncjci.supabase.co",key="sb_publishable_eqzNhS-YRdv9VVJREIfcvg_XNxN4Ilf";fetch(base+'/rest/v1/memorial_festa?id=eq.1&select=edition_year,date_text,program,notice,banner_path',{headers:{apikey:key},cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Programação indisponível');return r.json()}).then(rows=>{const row=rows[0];if(!row)return;const el=id=>document.getElementById(id);el('proxima-festa-titulo').textContent='Próxima edição · '+row.edition_year;el('festa-data').textContent=row.date_text;el('festa-programa').textContent=row.program;el('festa-aviso').textContent=row.notice;el('festa-aviso').hidden=!row.notice;if(typeof row.banner_path==='string'&&/^festa\/[0-9a-f-]+\.(jpg|png|webp)$/.test(row.banner_path)){const src=base+'/storage/v1/object/public/memorial-festa/'+row.banner_path;el('festa-cartaz').src=src;el('festa-cartaz-link').href=src;el('festa-cartaz-container').hidden=false;el('festa-cartaz-pendente').hidden=true}}).catch(()=>{/* Mantém a programação padrão se o serviço estiver temporariamente indisponível. */});})();</script></body>
 </html>
