@@ -350,6 +350,15 @@ header nav a.nav-book:hover,header nav a.nav-book:focus-visible{background:#fffd
  .hero .hero-logo-group .logo-actions button,.hero .hero-logo-group .logo-actions a{font:bold clamp(9px,2.45vw,10.5px)/1.2 Arial,sans-serif;white-space:nowrap;padding:5px 0;min-height:25px;margin:0;max-width:100%;text-underline-offset:2px}
  .hero>div>.train-welcome{margin-top:4px}
 }
+
+/* Cabeçalho de computador: todas as abas em uma única linha. */
+@media(min-width:901px){
+ header{padding:9px clamp(6px,.8vw,14px)}
+ header>.desktop-nav{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(2px,.3vw,5px);width:100%;max-width:none;min-width:0;margin:0;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px 1px}
+ header>.desktop-nav::-webkit-scrollbar{display:none}
+ header>.desktop-nav>a{flex:0 0 auto;white-space:nowrap;font-size:clamp(9.5px,1vw,15.5px);line-height:1.2;padding:8px 2px;margin:0}
+ header>.desktop-nav>a:first-child,header>.desktop-nav>a[href="#missas"],header>.desktop-nav>a.nav-book,header>.desktop-nav>a.nav-contribute{padding:9px clamp(4px,.5vw,9px)}
+}
 </style>
 </head>
 <body id="inicio">
