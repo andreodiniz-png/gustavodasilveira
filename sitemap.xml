@@ -1,4 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gustavodasilveira.com.br/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://gustavodasilveira.com.br/</loc>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/logotipo-oficial-gustavo-da-silveira.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/capela-imaculada-conceicao-gustavo-da-silveira.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/estacao-ferroviaria-gustavo-da-silveira.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/missas.html</loc>
+
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/festa.html</loc>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/festa-imaculada-conceicao-2025.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/historia.html</loc>
+
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/livro-raizes.html</loc>
+    <image:image><image:loc>https://gustavodasilveira.com.br/livro-raizes-capa.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/livro-raizes-rosto.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/livro-raizes-ficha.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/livro-raizes-contracapa.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/igreja.html</loc>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/capela-fachada.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/capela-imaculada-conceicao-gustavo-da-silveira.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/capela-fachada-detalhe.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/capela-vista-frontal.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/capela-nave-altar.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/capela-imagem-sacra.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/capela-altar-mor.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/capela-interior-vista-altar.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/capela-nave-panoramica.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/ferrovia.html</loc>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/estacao-ferroviaria-gustavo-da-silveira.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/pontilhao.html</loc>
+
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/caixa-dagua.html</loc>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/caixa-dagua-ferroviaria-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/caixa-dagua-ferroviaria-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/industria.html</loc>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/companhia-industrial-riacho-fundo-documento.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/acervo.html</loc>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/estacao-ferroviaria-gustavo-da-silveira.webp</image:loc></image:image>
+    <image:image><image:loc>https://gustavodasilveira.com.br/imagens/companhia-industrial-riacho-fundo-recorte.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://gustavodasilveira.com.br/localizacao.html</loc>
+
+  </url>
 </urlset>
