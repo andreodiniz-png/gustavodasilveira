@@ -21,6 +21,68 @@
 <meta name="twitter:image" content="https://gustavodasilveira.com.br/imagens/capela-gustavo-da-silveira-capa.webp"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gustavodasilveira.com.br/#website","url":"https://gustavodasilveira.com.br/","name":"Gustavo da Silveira — Memória e Patrimônio","alternateName":"Memorial Gustavo da Silveira","inLanguage":"pt-BR","about":{"@id":"https://gustavodasilveira.com.br/#localidade"}},{"@type":"Place","@id":"https://gustavodasilveira.com.br/#localidade","name":"Gustavo da Silveira","alternateName":"Gameleira","containedInPlace":{"@type":"City","name":"Curvelo","containedInPlace":{"@type":"State","name":"Minas Gerais","containedInPlace":{"@type":"Country","name":"Brasil"}}}},{"@type":"WebPage","@id":"https://gustavodasilveira.com.br/#webpage","url":"https://gustavodasilveira.com.br/","name":"Gustavo da Silveira | História e patrimônio de Curvelo, MG","description":"Conheça Gustavo da Silveira, comunidade rural de Curvelo, Minas Gerais: calendário de missas, festa da Imaculada Conceição, capela, antiga estação ferroviária, curtume, fotografias e história local.","inLanguage":"pt-BR","isPartOf":{"@id":"https://gustavodasilveira.com.br/#website"},"about":{"@id":"https://gustavodasilveira.com.br/#localidade"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://gustavodasilveira.com.br/imagens/capela-gustavo-da-silveira-capa.webp"}}]}</script>
 <link rel="stylesheet" href="memorial-estilos.css?v=20261224-capa"/>
+<style>
+/* Abertura compacta no celular: faixa azul menor e identidade sobre a fotografia. */
+@media (max-width:700px){
+  body.memorial-index:not(:has(main :target)) header.memorial-header{
+    min-height:58px;height:58px;padding:0 8px;gap:4px;
+    grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);
+    grid-template-rows:56px;align-items:center
+  }
+  body.memorial-index:not(:has(main :target)) .memorial-header .hero-logo-group{
+    width:76px;height:56px;align-self:center;justify-content:flex-start
+  }
+  body.memorial-index:not(:has(main :target)) .memorial-header .logo-enlarge{
+    width:76px;height:76px;margin:2px 0 0
+  }
+  body.memorial-index:not(:has(main :target)) .memorial-header .logo-actions{display:none}
+  body.memorial-index:not(:has(main :target)) .memorial-header>.memorial-contact-shortcut{
+    min-height:36px;padding:6px 8px;font-size:clamp(12px,3.45vw,16px);gap:5px
+  }
+  .memorial-index .memorial-cover{
+    display:block;position:relative;isolation:isolate;height:clamp(275px,82vw,510px);background:#365f21
+  }
+  .memorial-index .memorial-cover::before{
+    content:"";position:absolute;inset:auto 0 0;height:30%;
+    background:url("imagens/capela-gustavo-da-silveira-capa.webp") center bottom/235% auto no-repeat;
+    z-index:0
+  }
+  .memorial-index .memorial-cover .memorial-church-photo{
+    position:absolute;inset:0 0 auto;width:100%;height:84%;aspect-ratio:auto;
+    object-fit:cover;object-position:50% 0%;
+    -webkit-mask-image:linear-gradient(#000 0%,#000 92%,transparent 100%);
+    mask-image:linear-gradient(#000 0%,#000 92%,transparent 100%)
+  }
+  .memorial-index .memorial-cover-shade{
+    display:block;position:absolute;inset:0;
+    background:linear-gradient(0deg,rgba(9,27,9,.48),rgba(9,27,9,.14) 29%,transparent 48%);
+  }
+  .memorial-index .memorial-heading{
+    position:absolute;inset:auto 0 0;width:100%;height:auto;margin:0;
+    padding:0 5px 14px;text-align:center;align-items:center;justify-content:flex-end
+  }
+  .memorial-index .memorial-heading h1{
+    font-size:clamp(26px,8.15vw,49px);line-height:1.04;letter-spacing:-.65px;
+    text-shadow:0 2px 5px #0009
+  }
+  .memorial-index .memorial-heading .memorial-since{
+    font-size:clamp(18px,5.45vw,31px);margin:4px 0 0;color:#f5d16d
+  }
+  .memorial-index .memorial-heading .memorial-gold-rule{
+    width:43px;height:2px;margin:5px 0 5px
+  }
+  .memorial-index .memorial-heading p{
+    font-size:clamp(16px,4.65vw,27px);line-height:1.1;text-shadow:0 1px 4px #000c
+  }
+  .memorial-index .memorial-content{padding-top:8px}
+  .memorial-index .memorial-actions>a,.memorial-index .memorial-actions>button{min-height:54px}
+  .memorial-index .memorial-explore h2{margin:20px 0 16px}
+}
+@media(max-width:360px){
+  body.memorial-index:not(:has(main :target)) .memorial-header>.memorial-contact-shortcut{font-size:11px;padding:6px 5px;gap:4px}
+  .memorial-index .memorial-heading{padding-bottom:10px}
+}
+</style>
 </head>
 <body id="inicio" class="memorial-index">
 <header class="memorial-header"><div class="hero-logo-group"><button class="logo-enlarge" id="logo-enlarge" type="button" aria-label="Ampliar logotipo oficial" aria-haspopup="dialog" aria-controls="logo-viewer"><img alt="Logotipo Gustavo da Silveira — Desde 1905" class="emblem" src="imagens/logotipo-gustavo-da-silveira-desde-1905-oficial.webp"/></button>
