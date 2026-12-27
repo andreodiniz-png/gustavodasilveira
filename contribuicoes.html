@@ -35,11 +35,11 @@
 <div class="section-back-top"><a href="./" aria-label="Voltar à página inicial"><span aria-hidden="true">←</span> VOLTAR</a></div>
 
 <h1 id="contribuicoes-titulo" class="page-title">Envie sua foto antiga</h1>
-<p>Compartilhe fotografias e histórias de Gustavo da Silveira para ajudar a preservar nosso patrimônio.</p>
+<p>Compartilhe fotografias e histórias de Gustavo da Silveira para ajudar a preservar nosso patrimônio. As contribuições serão analisadas antes de entrar no acervo.</p>
 <form id="memorial-contribution" autocomplete="on">
 <fieldset id="contribution-fields" disabled>
 <legend>Envie sua fotografia</legend>
-<label for="contribution-name">Seu nome (será publicado)</label>
+<label for="contribution-name">Seu nome (publicado após aprovação)</label>
 <input id="contribution-name" name="nome" autocomplete="name" required minlength="2" maxlength="120">
 <label for="contribution-phone">WhatsApp (não será publicado)</label>
 <input id="contribution-phone" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required maxlength="25">
@@ -47,7 +47,7 @@
 <textarea id="contribution-description" name="descricao" required maxlength="1000" rows="4" placeholder="Conte o que a foto mostra, a época e a relação com a comunidade. Não inclua telefones, endereços ou outros dados privados."></textarea>
 <label for="contribution-photo">Fotografia (JPG, PNG ou WEBP, até 5 MB)</label>
 <input id="contribution-photo" name="foto" type="file" accept="image/jpeg,image/png,image/webp" required>
-<label class="contribution-consent"><input type="checkbox" name="consentimento" value="sim" required> Autorizo a publicação do meu nome, descrição e foto no memorial público. Tenho direito de compartilhar a imagem e autorização das pessoas identificáveis. O WhatsApp será usado apenas para contato relacionado ao acervo, sem divulgação na galeria.</label>
+<label class="contribution-consent"><input type="checkbox" name="consentimento" value="sim" required> Autorizo a publicação do meu nome, descrição e foto no memorial público após a aprovação do administrador. Tenho direito de compartilhar a imagem e autorização das pessoas identificáveis. O WhatsApp será usado apenas para contato relacionado ao acervo, sem divulgação na galeria.</label>
 <div id="contribution-captcha"></div>
 <button id="contribution-submit" type="submit" class="cta" disabled>Enviar fotografia</button>
 </fieldset>
@@ -62,7 +62,7 @@
    Gustavo da Silveira · Memorial independente
   </footer>
 
-<script src="contribuicoes.js?v=20261222-4" defer></script><dialog id="photo-viewer" aria-label="Fotografia ampliada"><div class="viewer-top"><span>Acervo fotográfico</span><button type="button" class="viewer-close" aria-label="Fechar fotografia e voltar">← VOLTAR</button></div><figure><img id="viewer-image" alt=""/><figcaption id="viewer-caption"></figcaption></figure></dialog><script src="memorial.js?v=20261222-2" defer></script><script>
+<script src="contribuicoes.js?v=20261227-moderacao" defer></script><dialog id="photo-viewer" aria-label="Fotografia ampliada"><div class="viewer-top"><span>Acervo fotográfico</span><button type="button" class="viewer-close" aria-label="Fechar fotografia e voltar">← VOLTAR</button></div><figure><img id="viewer-image" alt=""/><figcaption id="viewer-caption"></figcaption></figure></dialog><script src="memorial.js?v=20261222-2" defer></script><script>
 (() => {
   const audio = document.getElementById('train-welcome-audio');
   const button = document.getElementById('train-sound-toggle');
