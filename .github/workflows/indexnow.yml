@@ -7,6 +7,7 @@ on:
       - '**.css'
       - '**.js'
       - 'sitemap.xml'
+      - 'robots.txt'
       - '17a5d9fe14534331b2d86a8b81cdf4cc.txt'
       - '.github/workflows/indexnow.yml'
   workflow_dispatch:
@@ -35,6 +36,9 @@ jobs:
           from pathlib import Path
           from urllib.parse import urlsplit, unquote
           from urllib.request import Request, urlopen
+          from urllib.robotparser import RobotFileParser
+          from html.parser import HTMLParser
+          import re
           import xml.etree.ElementTree as ET
 
           host = "gustavodasilveira.com.br"
@@ -50,7 +54,7 @@ jobs:
               if parsed.scheme != "https" or parsed.netloc != host or parsed.query or parsed.fragment:
                   continue
               path = unquote(parsed.path).lstrip("/") or "index.html"
-              if path.startswith(("admin/", "admin.", ".")) or ".." in path.split("/"):
+              if path.startswith(("admin/", "admin.", ".")) or path == "contribuicoes.html" or ".." in path.split("/"):
                   continue
               if Path(path).is_file() and path.endswith(".html"):
                   urls[path] = url
@@ -65,23 +69,58 @@ jobs:
                   full = True
               else:
                   changed = set(result.stdout.splitlines())
-          full = full or bool(changed & {keyfile, "sitemap.xml", ".github/workflows/indexnow.yml"})
+          full = full or bool(changed & {keyfile, "sitemap.xml", "robots.txt", ".github/workflows/indexnow.yml"})
           full = full or any(p.endswith((".css", ".js")) and not p.startswith((".", "admin/")) for p in changed)
           selected = {p: u for p, u in urls.items() if full or p in changed}
           if not selected:
               print("Nenhuma página pública alterada.")
               raise SystemExit(0)
 
-          def get(url):
-              return urlopen(Request(url, headers={"User-Agent": "GustavoDaSilveira-IndexNow/1.0", "Cache-Control": "no-cache"}), timeout=15).read()
+          class PageHead(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.robots = []
+                  self.canonical = None
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "meta" and (a.get("name") or "").lower() in {
+                      "robots", "googlebot", "bingbot", "oai-searchbot",
+                      "perplexitybot", "claude-searchbot"
+                  }:
+                      self.robots.append((a.get("content") or "").lower())
+                  if tag == "link" and (a.get("rel") or "").lower() == "canonical":
+                      self.canonical = a.get("href")
+
+          def get(url, page=False):
+              with urlopen(Request(url, headers={"User-Agent": "GustavoDaSilveira-IndexNow/1.0", "Cache-Control": "no-cache"}), timeout=15) as response:
+                  body = response.read()
+                  assert response.status == 200 and response.geturl() == url, "Resposta/URL inesperada: " + url
+                  if page:
+                      assert response.headers.get_content_type() == "text/html", "Tipo incorreto: " + url
+                      directives = response.headers.get_all("X-Robots-Tag") or []
+                      head = PageHead()
+                      head.feed(body.decode("utf-8"))
+                      directives += head.robots
+                      assert not any(re.search(r"\b(noindex|none)\b", d.lower()) for d in directives), "Diretiva de não indexação: " + url
+                      assert head.canonical == url, "Canonical divergente: " + url
+                  return body
+
+          agents = ["Googlebot", "bingbot", "OAI-SearchBot", "ChatGPT-User",
+                    "PerplexityBot", "Perplexity-User", "Claude-SearchBot", "Claude-User"]
 
           # Só notificar depois que o arquivo e as páginas estiverem publicados.
           for attempt in range(20):
               try:
                   assert get(base + "/" + keyfile).decode().strip() == key
                   assert get(base + "/sitemap.xml") == sitemap
+                  robots = get(base + "/robots.txt").decode("utf-8")
+                  rp = RobotFileParser()
+                  rp.parse(robots.splitlines())
+                  assert base + "/sitemap.xml" in (rp.site_maps() or []), "Sitemap ausente no robots.txt"
                   for path, url in selected.items():
-                      assert get(url) == Path(path).read_bytes(), "Aguardando " + url
+                      assert all(rp.can_fetch(agent, url) for agent in agents), "robots.txt restringe acesso: " + url
+                      assert get(url, page=True) == Path(path).read_bytes(), "Aguardando " + url
+                  print(f"Auditoria GEO: {len(selected)} páginas HTTP 200, canonical e diretivas OK; robots.txt permite {', '.join(agents)}.", flush=True)
                   break
               except Exception as exc:
                   print(f"Publicação pendente ({attempt + 1}/20): {exc}", flush=True)
