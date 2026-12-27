@@ -1,0 +1,105 @@
+name: IndexNow — páginas públicas
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - 'sitemap.xml'
+      - '17a5d9fe14534331b2d86a8b81cdf4cc.txt'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-public
+  cancel-in-progress: false
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verificar publicação e enviar URLs públicas
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, time
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          from urllib.request import Request, urlopen
+          import xml.etree.ElementTree as ET
+
+          host = "gustavodasilveira.com.br"
+          key = "17a5d9fe14534331b2d86a8b81cdf4cc"
+          keyfile = key + ".txt"
+          base = "https://" + host
+          ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+          sitemap = Path("sitemap.xml").read_bytes()
+          urls = {}
+          for loc in ET.fromstring(sitemap).findall(ns + "url/" + ns + "loc"):
+              url = (loc.text or "").strip()
+              parsed = urlsplit(url)
+              if parsed.scheme != "https" or parsed.netloc != host or parsed.query or parsed.fragment:
+                  continue
+              path = unquote(parsed.path).lstrip("/") or "index.html"
+              if path.startswith(("admin/", "admin.", ".")) or ".." in path.split("/"):
+                  continue
+              if Path(path).is_file() and path.endswith(".html"):
+                  urls[path] = url
+
+          before = os.environ.get("BEFORE", "")
+          full = os.environ["EVENT"] == "workflow_dispatch" or not before or set(before) == {"0"}
+          changed = set()
+          if not full:
+              result = subprocess.run(["git", "diff", "--name-only", before, "HEAD"],
+                                      capture_output=True, text=True)
+              if result.returncode:
+                  full = True
+              else:
+                  changed = set(result.stdout.splitlines())
+          full = full or bool(changed & {keyfile, "sitemap.xml", ".github/workflows/indexnow.yml"})
+          full = full or any(p.endswith((".css", ".js")) and not p.startswith((".", "admin/")) for p in changed)
+          selected = {p: u for p, u in urls.items() if full or p in changed}
+          if not selected:
+              print("Nenhuma página pública alterada.")
+              raise SystemExit(0)
+
+          def get(url):
+              return urlopen(Request(url, headers={"User-Agent": "GustavoDaSilveira-IndexNow/1.0", "Cache-Control": "no-cache"}), timeout=15).read()
+
+          # Só notificar depois que o arquivo e as páginas estiverem publicados.
+          for attempt in range(20):
+              try:
+                  assert get(base + "/" + keyfile).decode().strip() == key
+                  assert get(base + "/sitemap.xml") == sitemap
+                  for path, url in selected.items():
+                      assert get(url) == Path(path).read_bytes(), "Aguardando " + url
+                  break
+              except Exception as exc:
+                  print(f"Publicação pendente ({attempt + 1}/20): {exc}", flush=True)
+                  if attempt == 19:
+                      raise SystemExit("Publicação não confirmada; nenhum URL enviado.")
+                  time.sleep(25)
+
+          payload = {"host": host, "key": key, "keyLocation": base + "/" + keyfile,
+                     "urlList": list(selected.values())}
+          request = Request("https://api.indexnow.org/IndexNow",
+                            data=json.dumps(payload).encode(),
+                            headers={"Content-Type": "application/json; charset=utf-8",
+                                     "User-Agent": "GustavoDaSilveira-IndexNow/1.0"},
+                            method="POST")
+          with urlopen(request, timeout=30) as result:
+              if result.status not in (200, 202):
+                  raise RuntimeError("HTTP " + str(result.status))
+              print(f"IndexNow HTTP {result.status}: {len(selected)} URLs recebidas.")
+              for url in selected.values():
+                  print(url)
+          PY
