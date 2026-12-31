@@ -149,6 +149,35 @@ body.memorial-index:not(:has(main :target)) header.memorial-header .desktop-nav>
  .memorial-archive-montage img{filter:grayscale(1) contrast(1.10) brightness(1.15);opacity:1}
  .memorial-archive-montage::after{background:linear-gradient(0deg,#0005,#0001),radial-gradient(ellipse at 50% 50%,#0007,transparent 42%);box-shadow:none}
 }
+
+/* Testeira v4: faixa contínua, com recortes sobrepostos e transparência nas junções. */
+body.memorial-index:not(:has(main :target)) header.memorial-header>.memorial-archive-montage{background:#d0d0d0}
+@media(min-width:1151px){
+ body.memorial-index:not(:has(main :target)) header.memorial-header{
+   min-height:clamp(265px,20.4vw,340px);grid-template-rows:minmax(190px,1fr) auto;
+ }
+ .memorial-archive-montage img:is(.archive-station,.archive-map,.archive-bull,.archive-water,.archive-ad,.archive-timetable){
+   top:0;height:calc(100% - 44px);transform:none;border:0;box-shadow:none;opacity:1;display:block;object-fit:cover;user-select:none;
+   filter:grayscale(1) contrast(1.13) brightness(1.10);
+   mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 100%);
+   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 100%);
+ }
+ .memorial-archive-montage img.archive-station{left:0;width:30%;z-index:1;object-position:center 50%;mask-image:none;-webkit-mask-image:none}
+ .memorial-archive-montage img.archive-map{left:25%;width:29%;z-index:2;object-fit:cover;object-position:0% 100%;background:#d7d7d7;filter:grayscale(1) contrast(1.14) brightness(1.06)}
+ .memorial-archive-montage img.archive-bull{left:49%;width:20%;z-index:3;object-position:60% 35%;filter:grayscale(1) contrast(1.14) brightness(1.13)}
+ .memorial-archive-montage img.archive-water{left:64%;width:17%;z-index:4;object-position:55% 45%}
+ .memorial-archive-montage img.archive-timetable{left:93%;width:7%;z-index:5;display:block;object-position:46% 25%;filter:grayscale(1) contrast(1.03) brightness(1.10)}
+ .memorial-archive-montage img.archive-ad{left:75%;width:25%;z-index:6;object-fit:contain;object-position:center;background:#dedede;filter:grayscale(1) contrast(1.2) brightness(1.07);mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 9%,#000 100%)}
+ .memorial-archive-montage::after{z-index:8;background:linear-gradient(0deg,#111 0 44px,#1110 44px);box-shadow:none}
+ body.memorial-index:not(:has(main :target)) header.memorial-header .logo-actions{background:#111b;border-radius:4px;padding:2px 7px}
+}
+@media(max-width:1150px){
+ .memorial-archive-montage img:is(.archive-station,.archive-map,.archive-bull,.archive-water,.archive-ad,.archive-timetable){border:0;box-shadow:none;transform:none;opacity:1;filter:grayscale(1) contrast(1.08) brightness(1.1)}
+ .memorial-archive-montage .archive-ad{left:75%;width:25%;top:0;height:100%;object-fit:cover;object-position:50% 50%;mask-image:linear-gradient(90deg,transparent,#000 13%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%)}
+ .memorial-archive-montage .archive-timetable{display:none}
+ .memorial-archive-montage .archive-water{left:63%;width:17%;mask-image:linear-gradient(90deg,transparent,#000 12%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%)}
+ .memorial-archive-montage::after{background:linear-gradient(0deg,#0004,#0001);box-shadow:none}
+}
 </style>
 </head>
 <body id="inicio" class="memorial-index">
