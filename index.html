@@ -127,6 +127,28 @@ body.memorial-index:not(:has(main :target)) header.memorial-header .desktop-nav>
 @media(max-width:360px){
   .memorial-index .memorial-actions>a,.memorial-index .memorial-actions>button{font-size:11px}
 }
+
+/* Testeira v3: documentos originais ampliados, sem escurecer o acervo. */
+@media(min-width:1151px){
+ body.memorial-index:not(:has(main :target)) header.memorial-header{
+   min-height:248px;grid-template-rows:minmax(184px,1fr) auto;
+ }
+ .memorial-archive-montage img{filter:grayscale(1) contrast(1.13) brightness(1.12);opacity:1;transform:none;border:0;box-shadow:none}
+ .memorial-archive-montage .archive-station{left:0;top:0;width:29%;height:83%;object-position:50% 52%;filter:grayscale(1) contrast(1.08) brightness(1.10)}
+ .memorial-archive-montage .archive-map{left:28%;top:0;width:21%;height:83%;object-fit:contain;object-position:center;background:#d5d5d5;filter:grayscale(1) contrast(1.2) brightness(1.07)}
+ .memorial-archive-montage .archive-bull{left:49%;top:0;width:19%;height:83%;object-fit:cover;object-position:58% 35%;filter:grayscale(1) contrast(1.16) brightness(1.15)}
+ .memorial-archive-montage .archive-water{left:68%;top:0;width:14%;height:83%;object-position:53% 45%;mask-image:none;-webkit-mask-image:none}
+ .memorial-archive-montage .archive-ad{left:82%;top:0;width:18%;height:83%;object-fit:contain;object-position:center;background:#dedede;filter:grayscale(1) contrast(1.23) brightness(1.05)}
+ .memorial-archive-montage .archive-old-station,.memorial-archive-montage .archive-timetable,.memorial-archive-montage .archive-industrial{display:none}
+ .memorial-archive-montage .archive-map,.memorial-archive-montage .archive-bull,.memorial-archive-montage .archive-water,.memorial-archive-montage .archive-ad{mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%)}
+ .memorial-archive-montage .archive-ad{mask-image:linear-gradient(90deg,transparent,#000 4%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%)}
+ .memorial-archive-montage::after{background:linear-gradient(0deg,#111 0%,#111 14%,#111c 18%,#1113 24%,transparent 35%),radial-gradient(ellipse at 50% 42%,#1116 0%,#1113 8%,transparent 19%);box-shadow:none}
+ body.memorial-index:not(:has(main :target)) header.memorial-header .logo-actions{background:#111b;border-radius:4px;padding:2px 7px}
+}
+@media(max-width:1150px){
+ .memorial-archive-montage img{filter:grayscale(1) contrast(1.10) brightness(1.15);opacity:1}
+ .memorial-archive-montage::after{background:linear-gradient(0deg,#0005,#0001),radial-gradient(ellipse at 50% 50%,#0007,transparent 42%);box-shadow:none}
+}
 </style>
 </head>
 <body id="inicio" class="memorial-index">
